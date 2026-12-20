@@ -1,5 +1,5 @@
 // 1. grab the glass from the page
-const glass = document.querySelector(".magnifying-glass");
+const glass = document.querySelector(".pen");
 const presents = document.querySelectorAll(".object");
 const stage = document.querySelector(".stage");
 
@@ -23,12 +23,12 @@ document.onkeydown = function (event) {
     if ( x < 0 ) { x = 0 };
     if ( x > 600 ) { x = 600 };
     if ( y < 0 ) { y = 0 };
-    if ( y > 300 ) { x = 300 };
+    if ( y > 300 ) { y = 300 };
 
     // d. move: put the glass at the new position
 
-    glass.style.left = x - 10 + "px";
-    glass.style.top = y - 10 + "px";
+    glass.style.left = x + "px";
+    glass.style.top = y + "px";
 
     // e. check: is the glass on the website object?
 
@@ -38,6 +38,7 @@ document.onkeydown = function (event) {
         if (present.offsetLeft === x && present.offsetTop === y) {
             present.classList.add("big")
             stage.classList.add("open-" + present.id);
+            new Audio("sounds/page.mp3").play();
         } else {
             present.classList.remove("big")
         };
